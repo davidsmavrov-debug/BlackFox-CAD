@@ -173,6 +173,61 @@ def frame(direction):
     return x_axis, QVector3D.crossProduct(direction, x_axis)
 
 
+def fit_member_axes(group, path, closed=False):
+    """Fit the native selection box without rebasing a single mesh vertex.
+
+    A straight extrusion's axial frame uses the minimum-area rectangle of its
+    cross-section. For a bent member, choose the tightest of the world frame,
+    its horizontal minimum rectangle and frames along its longest segments.
+    The latter is a bounded search, not a global minimum-volume OBB solver.
+    """
+    import numpy as np
+    from core.axes import frame_matrix
+    from core.group import frame_from_points
+    pts = np.array([[v.position.x(), v.position.y(), v.position.z()]
+                    for v in group.mesh.vertices], dtype=np.float64)
+    if len(pts) < 3 or len(path) < 2:
+        return
+    segments = [b - a for a, b in zip(path, path[1:])]
+    if closed:
+        segments.append(path[0] - path[-1])
+    segments = [d for d in segments if d.length() > 1e-8]
+    if not segments:
+        return
+
+    def vector_array(v):
+        return np.array([v.x(), v.y(), v.z()], dtype=np.float64)
+
+    def axial(direction):
+        tangent = direction.normalized()
+        u, v = frame(tangent)
+        project = pts @ np.array([vector_array(u), vector_array(v), vector_array(tangent)]).T
+        a, b, _ = frame_from_points(project)
+        return tangent, u * a.x() + v * a.y(), u * b.x() + v * b.y()
+
+    tangent = segments[0].normalized()
+    straight = not closed and all(abs(QVector3D.dotProduct(tangent, d.normalized())) > 0.999999
+                                  for d in segments)
+    if straight:
+        axes = axial(segments[0])
+    else:
+        world = (QVector3D(1, 0, 0), QVector3D(0, 1, 0), QVector3D(0, 0, 1))
+        candidates = [world, frame_from_points(pts)]
+        directions = []
+        for d in sorted(segments, key=lambda x: -x.length()):
+            unit = d.normalized()
+            if all(abs(QVector3D.dotProduct(unit, prev)) < 0.9999 for prev in directions):
+                directions.append(unit)
+                candidates.append(axial(d))
+            if len(directions) == 8:
+                break
+        def volume(axes):
+            dims = np.ptp(pts @ np.array([vector_array(a) for a in axes]).T, axis=0)
+            return float(np.prod(np.maximum(dims, 1e-8)))
+        axes = min(candidates, key=volume)
+    group.axes = frame_matrix(QVector3D(), *axes)
+
+
 def build_member(name, rings, path, closed, scale=1, angle=0, offset=(0, 0),
                  open_section=False, anchor=(None, None), mirror=False, caps=None):
     direction = path[1] - path[0]
@@ -216,6 +271,7 @@ def build_member(name, rings, path, closed, scale=1, angle=0, offset=(0, 0),
     group.xform.translate(origin)
     group.xform.scale(1 / factor)
     group.component = False
+    fit_member_axes(group, path, closed)
     group.ext = {"blackfox_profile_builder": {
         "section": name, "rings": rings, "path": [[p.x(), p.y(), p.z()] for p in path],
         "closed": closed, "scale": scale, "angle": angle, "offset": offset,
