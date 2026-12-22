@@ -226,7 +226,7 @@ class Workspace(QDialog):
         "length", "lock_ratio", "sx", "sy", "rotate", "ox", "oy", "anchor", "mirror",
         "tag", "paint", "density", "cost", "cost_basis", "mark", "end", "distance",
         "split_distance", "assembly_name", "assembly_description", "assembly_end",
-        "assembly_change", "assembly_split",
+        "assembly_change", "assembly_split", "soften_angle", "soften_coplanar",
     )
 
     def workspace_store(self):
@@ -883,7 +883,58 @@ class Workspace(QDialog):
                             ("Trim with selected solid", self.solid_trim),
                             ("Select matching members", self.select_matching)])
         action_row(layout, [("Expand path selection", self.expand_path)])
+        soften = QHBoxLayout()
+        self.soften_angle = number(0, 180, 20, 1)
+        self.soften_angle.setSuffix("°")
+        self.soften_coplanar = QCheckBox("Coplanar seams")
+        soften.addWidget(QLabel("Soften angle"))
+        soften.addWidget(self.soften_angle)
+        soften.addWidget(self.soften_coplanar)
+        button = QPushButton("Soften selected profiles")
+        button.setToolTip("Select whole groups in the model. Smooth shallow seams without opening them; sharp corners stay visible.")
+        button.clicked.connect(self.soften_profiles)
+        soften.addWidget(button)
+        layout.addLayout(soften)
         layout.addStretch()
+
+    def soften_profiles(self):
+        try:
+            from core.history import soften_by_angle_command
+            scene = self.viewport.scene
+            selected = [group for group in scene.groups if group in scene.selection
+                        and isinstance(group, Group) and not group.locked and not group.hidden]
+            if not selected:
+                raise ValueError("Select one or more unlocked profile groups without opening them.")
+
+            def nodes(group, editable_only=False):
+                if editable_only and (group.locked or group.hidden):
+                    return
+                yield group
+                for child in group.children:
+                    yield from nodes(child, editable_only)
+
+            chosen = {id(node) for group in selected for node in nodes(group, True)}
+            # A component can share its mesh with other placements. Do not silently
+            # change unselected or locked instances of that definition.
+            other_meshes = {id(node.mesh) for group in scene.groups for node in nodes(group)
+                            if id(node) not in chosen}
+            meshes = {id(node.mesh): node.mesh for group in selected for node in nodes(group, True)
+                      if id(node.mesh) not in other_meshes}
+            edges = [edge for mesh in meshes.values() for edge in mesh.edges]
+            if not edges:
+                raise ValueError("No independent editable edges found. Linked components may need to be made unique.")
+            command = soften_by_angle_command(edges, self.soften_angle.value(), self.soften_coplanar.isChecked())
+            if command is not None:
+                self.viewport.history.execute(command)
+                if self.viewport.history.last_error or self.viewport.history.last_rejected:
+                    raise ValueError("IngeTrazo could not soften the selection.")
+                self.viewport.notify_scene_changed()
+            scene.clear_selection()
+            self.viewport.update()
+            self.edit_info.setText(f"{sum(bool(edge.soft) for edge in edges)} of {len(edges)} edges soft. "
+                                   "Sharp corners and boundary edges are preserved at the chosen angle.")
+        except Exception as error:
+            self.error(error)
 
     def editable(self, many=False):
         selected = members(self.viewport.scene, selected=True, editable=True)
