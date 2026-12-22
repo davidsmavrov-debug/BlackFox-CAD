@@ -24,7 +24,7 @@ The **Help** tab explains each workflow. **About** shows the version, credits, a
 
 ## Section catalog
 
-The community package includes **1,792 European sections** across 16 families, including IPE, HE, channels, angles, and hollow sections. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
+The release includes **7,563 profiles across 67 libraries**. It combines 5,771 rebuilt profiles, including American, Australian and British steel sections, timber, mouldings and geometric profiles, with 1,792 European sections. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
 
 The extension reads local IGZ profile libraries. Assembly recipes reference their repeating component files. Keep those files with the recipe when sharing it. SketchUp assembly recipes and PLB libraries are outside the import workflow.
 

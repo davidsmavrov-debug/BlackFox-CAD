@@ -71,7 +71,7 @@ A reusable **.igz** profile contains one XY face with optional holes, or one ope
 
 If you add or edit files separately, click **Refresh**. **Remove from catalog** forgets the folder and leaves its files on disk. **Open profile file** lets you try a single IGZ without registering a library.
 
-The community package includes **1,792 European sections across 16 families**, including IPE, HE, channels, angles, and hollow sections. The catalog displays the source's standard edition. Its EN 10365 series use the 2017 designation. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
+The release includes **7,563 profiles across 67 libraries**. It combines 5,771 rebuilt profiles, including American, Australian and British steel sections, timber, mouldings and geometric profiles, with 1,792 European sections. The catalog displays the source's standard edition. Its EN 10365 series use the 2017 designation. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
 
 ## Measure and export
 
@@ -100,7 +100,7 @@ Use **Assign marks** for numbered labels and **Show missing cost** to find entri
 
 ## Verification status
 
-Tested on Windows with IngeTrazo 0.6.6. The release checks covered the European section catalog, straight and multi-span builds, profile folders, native save and reopen, assembly recipes, editing, and reports. The straight tube and two-leg elbow were also compared against measurements from SketchUp Profile Builder 2.
+Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in profile catalogs, straight and multi-span builds, profile folders, native save and reopen, assembly recipes, editing, and reports. The straight tube and two-leg elbow were also compared against measurements from SketchUp Profile Builder 2.
 
 ## Support
 

@@ -14,7 +14,7 @@ An assembly combines swept rails and repeating native IGZ components. Configure 
 
 ## Profiles and libraries
 
-The release includes 1,792 European sections across 16 families. Use **Libraries** to add your own local folders of native IGZ sections or create a profile from geometry or dimensions. The **Help** tab explains each workflow. The [full guide](https://github.com/davidsmavrov-debug/BlackFox-CAD/tree/main/IngeTrazo%20Extensions/Profile%20Builder) includes a first-beam walkthrough, a railing example, and troubleshooting.
+The release includes **7,563 profiles across 67 libraries**. It combines 5,771 rebuilt profiles, including American, Australian and British steel sections, timber, mouldings and geometric profiles, with 1,792 European sections. Use **Libraries** to add your own local folders of native IGZ sections or create a profile from geometry or dimensions. The **Help** tab explains each workflow. The [full guide](https://github.com/davidsmavrov-debug/BlackFox-CAD/tree/main/IngeTrazo%20Extensions/Profile%20Builder) includes a first-beam walkthrough, a railing example, and troubleshooting.
 
 ## Credits and licenses
 
@@ -25,7 +25,7 @@ The release includes 1,792 European sections across 16 families. Use **Libraries
 
 ## Verification status
 
-Tested on Windows with IngeTrazo 0.6.6. The release checks covered the European section catalog, straight and multi-span builds, native save and reopen, path editing, custom libraries, assemblies, and report exports. In live comparisons with SketchUp Profile Builder 2, the straight tube and two-leg elbow matched the displayed length, surface area, and volume.
+Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in profile catalogs, straight and multi-span builds, native save and reopen, path editing, custom libraries, assemblies, and report exports. In live comparisons with SketchUp Profile Builder 2, the straight tube and two-leg elbow matched the displayed length, surface area, and volume.
 
 ## Support
 
