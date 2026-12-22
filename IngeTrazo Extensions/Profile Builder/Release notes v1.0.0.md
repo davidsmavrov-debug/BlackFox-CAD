@@ -27,12 +27,6 @@ The release includes 1,792 European sections across 16 families. Use **Libraries
 
 Tested on Windows with IngeTrazo 0.6.6. The release checks covered the European section catalog, straight and multi-span builds, native save and reopen, path editing, custom libraries, assemblies, and report exports. In live comparisons with SketchUp Profile Builder 2, the straight tube and two-leg elbow matched the displayed length, surface area, and volume.
 
-## Known limitations
-
-- **Assembly recipes.** New BlackFox assemblies retain editable placement rules. The extension does not migrate editable SketchUp assembly recipes or import PLB libraries.
-- **Section data.** The catalog displays the standard editions recorded by its source dataset. Arc-based sections are tessellated when modeled.
-- **Analysis.** Quantity reports measure the model. The extension does not calculate structural capacity or design connections.
-
 ## Support
 
 [Support David Mavrov on Ko-fi](https://ko-fi.com/davidmavrov)

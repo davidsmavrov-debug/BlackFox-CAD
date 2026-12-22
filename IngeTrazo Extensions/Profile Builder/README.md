@@ -102,10 +102,6 @@ Use **Assign marks** for numbered labels and **Show missing cost** to find entri
 
 Tested on Windows with IngeTrazo 0.6.6. The release checks covered the European section catalog, straight and multi-span builds, profile folders, native save and reopen, assembly recipes, editing, and reports. The straight tube and two-leg elbow were also compared against measurements from SketchUp Profile Builder 2.
 
-## Known limitations
-
-BlackFox models geometry and takes off quantities. It does not check load capacity, building-code compliance, or connection design. It reads native IGZ profiles and BlackFox assembly recipes. It does not import editable SketchUp assembly recipes or PLB libraries.
-
 ## Support
 
 [Report an issue](https://github.com/davidsmavrov-debug/BlackFox-CAD/issues) · [Support David Mavrov on Ko-fi](https://ko-fi.com/davidmavrov)
