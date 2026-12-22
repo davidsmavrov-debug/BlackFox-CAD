@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Profile Builder Help</title></head>
+<body>
+<h1>Profile Builder Help</h1>
+<p><a href="#start">First member</a> · <a href="#build">Build</a> · <a href="#edit">Members</a> ·
+<a href="#assembly">Assemblies</a> · <a href="#quantities">Quantities</a> ·
+<a href="#library">Libraries</a> · <a href="#troubleshooting">Troubleshooting</a></p>
+
+<h2 id="start">Build your first member</h2>
+<ol>
+<li>Choose a library on the left. Search by designation, family, or standard. The preview shows the outline, holes, and placement origin. The dimensions above it describe the source section.</li>
+<li>In <b>Build</b>, enter a straight length and click <b>Build straight</b>. The member starts at the model origin and follows positive X.</li>
+<li>For geometry elsewhere in the model, select a continuous chain of edges and click <b>Build on selection</b>. To place the path yourself, click <b>Draw path</b> and use the viewport.</li>
+</ol>
+<p>Build settings use millimetres and degrees. The same workspace stays available while you select geometry in the model. Finish editing any open group before adding members to the document.</p>
+
+<h2 id="build">Build and place profiles</h2>
+<p><b>Draw path.</b> Click stations in order. Press Enter or double-click to finish an open path. Snap back to the first point to close a loop. Backspace removes the last point and Esc cancels. Hold Ctrl near a BlackFox member or assembly centerline to snap to it. Home cycles placement points and End rotates the section by 45 degrees. The Measurements box accepts a segment length in the current document units or an XYZ displacement.</p>
+<p><b>Build on selection.</b> Select edges that form one connected path without branches. The <b>Expand path selection</b> action on Members picks up connected loose edges until it meets a junction. Closed profiles are capped at open path ends. A profile drawn from an open edge chain sweeps a surface.</p>
+<p><b>Placement and dimensions.</b> The source origin follows the path by default. Choose a bounding-box placement point to use a corner, center, or midpoint. Offset X and Y move the section in its local cross-section plane. Use rotation and mirroring to orient asymmetric sections. Type a width or height, or enter scale factors. Keep <b>Link X and Y</b> on to preserve the proportions. <b>Reset</b> restores the source size.</p>
+<p><b>Stamp and revolve.</b> <b>Stamp at origin</b> creates a flat section group. <b>Place stamp in model</b> lets you choose its origin with a snapped click. To revolve a section, select one edge and choose <b>Revolve around edge</b>, or use <b>Pick revolve axis</b> and click two points. Set the segment count and angle. The section revolves from the bottom-left reference of its bounds.</p>
+<p>Select a document tag and material when you want the new member organized and painted. Marks identify individual members in the quantity report.</p>
+
+<h2 id="edit">Read, change, and trim members</h2>
+<ul>
+<li><b>Read selected member</b> loads the member’s section and settings. Change them in Build, then use <b>Apply Build settings</b>. To swap the section, choose a catalog profile and use <b>Apply catalog profile</b>.</li>
+<li><b>Replace path from edges</b> uses the selected member plus one connected edge chain. To extend or shorten a member, choose Start or End and enter a positive or negative extension. Split positions are measured from the start of the path.</li>
+<li><b>Trim to selected face</b> uses the plane of a selected face and the Start or End setting. Select the face and the member together. For <b>Trim with selected solid</b>, select the members and one separate cutter group. The cutter remains available. A solid-cut result can be recovered to its editable state with Undo.</li>
+<li><b>Thicken selected face</b> creates a member normal to a single planar face. <b>Select matching members</b> selects other BlackFox members by section, tag, or mark.</li>
+</ul>
+<p>Model operations use IngeTrazo’s undo history. Use Ctrl+Z and redo to step through changes.</p>
+
+<h2 id="assembly">Create and reuse assemblies</h2>
+<ol>
+<li>Open <b>Assemblies</b> and name the assembly. Add a rail using the catalog or a selected member, or add a repeating part from an IGZ file or a selected model component.</li>
+<li>Set the rail or component offsets and elevation. Setbacks position the part away from path ends. For repeating parts, choose fixed or evenly distributed spacing, optional horizontal measurement, and whether to place parts at starts, ends, and junctions. The junction angle controls where the spacing restarts. Fixed, average-at-junctions, smooth, and repeatable random orientation control how parts turn along the path.</li>
+<li>Build straight, draw a path, or use selected edges. Use <b>Read selected assembly</b> to load a built assembly’s recipe, then <b>Update selected assembly</b> to apply your changes. Replace, extend, shorten, or split the assembly path from the same tab.</li>
+<li>Choose <b>Save recipe</b> to keep the setup for another model. Rail sections are saved in the recipe. Repeating parts reference their IGZ files, so keep those files with the recipe when moving or sharing it.</li>
+</ol>
+<p>When the original example collection is present, <b>Insert example</b> adds an example as native geometry. Author a new BlackFox recipe to make its placement rules editable.</p>
+
+<h2 id="quantities">Measure, mark, and export</h2>
+<p><b>All members</b> measures BlackFox members throughout the model. <b>Selected members</b> limits the report to the selection, and <b>Include selected groups</b> can measure ordinary IngeTrazo groups. The table shows path length, section area, surface area, solid volume, mass, and cost as applicable. A blank entry means the quantity could not be calculated or its input is missing. Open surfaces have no solid volume.</p>
+<p>Use <b>Assign marks</b> for numbered member labels. Set tag and material rates by length, surface, volume, or mass as available. Density or another unit weight supplies the mass calculation. Layer and material costs can contribute to the same member, and an individual cost override takes precedence. <b>Show missing cost</b> filters the report. Choose <b>Export CSV / HTML</b> for a spreadsheet or browser-readable copy of the active report scope.</p>
+
+<h2 id="library">Manage local IGZ libraries</h2>
+<p>Create a local folder or pick an existing one from <b>Libraries</b>. The folder appears under its own name once added. Store one native <b>.igz</b> profile per file directly in the folder, with one XY face and any holes, or one open XY edge chain. Add subfolders individually if you want them listed.</p>
+<ul>
+<li><b>Save selected geometry</b> turns a planar face or connected edge chain into a new native profile. <b>Create from dimensions</b> generates a rectangle, circle, or tube.</li>
+<li><b>Copy profile to library</b> creates a local IGZ copy of the current selection. <b>Open profile file</b> loads a single IGZ for immediate use. <b>Export profile file</b> writes the current section wherever you choose.</li>
+<li><b>Refresh</b> picks up changes made outside the extension. <b>Remove from catalog</b> unregisters the folder and leaves its files on disk.</li>
+</ul>
+<p>The European catalog shows the standard edition supplied by its source dataset. Arcs are tessellated when the section is built.</p>
+
+<h2 id="troubleshooting">Common fixes</h2>
+<ul>
+<li><b>The profile list is empty:</b> clear the search, choose <b>All libraries</b>, or check that the registered folder contains IGZ files at its top level.</li>
+<li><b>The build cannot follow the path:</b> remove branches and duplicate segments, widen tight corners, or try a smaller cross-section. A path that reverses direction cannot form a miter.</li>
+<li><b>The trim fails:</b> choose the intended end and a plane that crosses its terminal span, or use a closed, overlapping cutter solid.</li>
+<li><b>A repeating part is missing:</b> verify the linked IGZ path. Check that the part’s spacing, junction controls, and setbacks leave a valid placement interval.</li>
+<li><b>The report shows no mass or cost:</b> enter the corresponding quantity rate and confirm that the member has the required length, surface, volume, or mass for the selected basis.</li>
+</ul>
+</body></html>
