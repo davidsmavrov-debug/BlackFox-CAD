@@ -1,0 +1,1 @@
+Regeneration: the Python generator reads the named numeric sources under inputs/. See Standardized SOURCES.md for attribution and original sources. geometry-validation.csv records reference-area checks; skipped.json lists inconsistent source rows. The generated JSON/TSV is bundled with the extension. Input files are not included in the public archive.

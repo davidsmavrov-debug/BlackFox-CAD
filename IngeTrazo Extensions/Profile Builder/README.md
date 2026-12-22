@@ -71,7 +71,7 @@ A reusable **.igz** profile contains one XY face with optional holes, or one ope
 
 If you add or edit files separately, click **Refresh**. **Remove from catalog** forgets the folder and leaves its files on disk. **Open profile file** lets you try a single IGZ without registering a library.
 
-The public release includes **4,963 metal profiles across 50 libraries**: 3,171 regional steel and solid round/square stock profiles and 1,792 European steel sections. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the source's standard edition. Its EN 10365 series use the 2017 designation. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
+The public release includes **7,281 profiles across 90 libraries**: 1,792 European steel sections, 3,627 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the source's standard edition. Its EN 10365 series use the 2017 designation. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
 
 ## Measure and export
 
@@ -105,3 +105,8 @@ Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in
 ## Support
 
 [Report an issue](https://github.com/davidsmavrov-debug/BlackFox-CAD/issues) · [Support David Mavrov on Ko-fi](https://ko-fi.com/davidmavrov)
+
+
+## Documented international sections
+
+Sources, dimensions, standard references and attribution: [Standardized sources](blackfox_profile_builder/Standardized%20SOURCES.md) and [license notices](blackfox_profile_builder/Standardized%20LICENSES.txt). 1,309 older matching entries were replaced; unmatched legacy entries retained. All 3,627 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.

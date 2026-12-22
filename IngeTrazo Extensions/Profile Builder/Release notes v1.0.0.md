@@ -14,7 +14,7 @@ An assembly combines swept rails and repeating native IGZ components. Configure 
 
 ## Profiles and libraries
 
-The public release includes **4,963 metal profiles across 50 libraries**: 3,171 regional steel and solid round/square stock profiles and 1,792 European steel sections. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. Use **Libraries** to add your own local folders of native IGZ sections or create a profile from geometry or dimensions. The **Help** tab explains each workflow. The [full guide](https://github.com/davidsmavrov-debug/BlackFox-CAD/tree/main/IngeTrazo%20Extensions/Profile%20Builder) includes a first-beam walkthrough, a railing example, and troubleshooting.
+The public release includes **7,281 profiles across 90 libraries**: 1,792 European steel sections, 3,627 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. Use **Libraries** to add your own local folders of native IGZ sections or create a profile from geometry or dimensions. The **Help** tab explains each workflow. The [full guide](https://github.com/davidsmavrov-debug/BlackFox-CAD/tree/main/IngeTrazo%20Extensions/Profile%20Builder) includes a first-beam walkthrough, a railing example, and troubleshooting.
 
 ## Credits and licenses
 
@@ -30,3 +30,8 @@ Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in
 ## Support
 
 [Support David Mavrov on Ko-fi](https://ko-fi.com/davidmavrov)
+
+
+## Documented international sections
+
+Sources, dimensions, standard references and attribution: [Standardized sources](blackfox_profile_builder/Standardized%20SOURCES.md) and [license notices](blackfox_profile_builder/Standardized%20LICENSES.txt). 1,309 older matching entries were replaced; unmatched legacy entries retained. All 3,627 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.

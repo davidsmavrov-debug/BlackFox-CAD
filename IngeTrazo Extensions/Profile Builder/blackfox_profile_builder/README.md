@@ -24,7 +24,7 @@ The **Help** tab explains each workflow. **About** shows the version, credits, a
 
 ## Section catalog
 
-The public release includes **4,963 metal profiles across 50 libraries**: 3,171 regional steel and solid round/square stock profiles and 1,792 European steel sections. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
+The public release includes **7,281 profiles across 90 libraries**: 1,792 European steel sections, 3,627 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
 
 The extension reads local IGZ profile libraries. Assembly recipes reference their repeating component files. Keep those files with the recipe when sharing it. SketchUp assembly recipes and PLB libraries are outside the import workflow.
 
@@ -33,3 +33,8 @@ The extension reads local IGZ profile libraries. Assembly recipes reference thei
 BlackFox Profile Builder is licensed under the **GNU General Public License version 3 only** (GPL-3.0-only). The full license is included in the package. The European section data is derived from Adam Koudelka's MIT-licensed Steel Section Database. Its copyright and license notice are included separately.
 
 Created by **David Mavrov** with development assistance from ChatGPT (OpenAI). BlackFox Profile Builder is an independent community extension. [BlackFox-CAD](https://github.com/davidsmavrov-debug/BlackFox-CAD) · [Support David Mavrov on Ko-fi](https://ko-fi.com/davidmavrov)
+
+
+## Documented international sections
+
+Sources, dimensions, standard references and attribution: [Standardized sources](Standardized%20SOURCES.md) and [license notices](Standardized%20LICENSES.txt). 1,309 older matching entries were replaced; unmatched legacy entries retained. All 3,627 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.

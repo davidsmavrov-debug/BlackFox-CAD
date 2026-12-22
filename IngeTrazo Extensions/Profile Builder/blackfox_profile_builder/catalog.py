@@ -113,7 +113,9 @@ def builtin_data():
     legacy = PACKAGE / "Sections.json"
     old = json.loads(legacy.read_text(encoding="utf-8")) if legacy.is_file() else {}
     european = json.loads((PACKAGE / "European.json").read_text(encoding="utf-8"))
-    return sorted_legacy(old), sorted_european(european)
+    standard = PACKAGE / "Standardized.json"
+    documented = json.loads(standard.read_text(encoding="utf-8")) if standard.is_file() else {}
+    return sorted_legacy(old), sorted_european(european), documented
 
 
 @dataclass(frozen=True)
@@ -160,21 +162,22 @@ class Catalog:
             save_json(self.settings, [str(folder) for folder in self.folders])
 
     def entries(self, library):
-        old, european = builtin_data()
+        old, european, documented = builtin_data()
         if isinstance(library, Path):
             return [Entry(path.stem, library.name, path=path)
                     for path in sorted(library.iterdir(), key=lambda path: natural_key(path.stem)) if path.is_file() and path.suffix.lower() == ".igz"
                     and not path.name.startswith(".")] if library.is_dir() else []
-        if library[0] == "europe":
-            series = european[library[1]]
+        if library[0] in ("europe", "standard"):
+            series = (european if library[0] == "europe" else documented)[library[1]]
             return [Entry(name, library[1], info["rings"], standard=series["standard"],
                           area_mm2=info["area_mm2"])
                     for name, info in series["profiles"].items()]
         return [Entry(name, library[1], spec) for name, spec in old[library[1]].items()]
 
     def libraries(self):
-        old, european = builtin_data()
+        old, european, documented = builtin_data()
         return ([("europe", name) for name in sorted(european)]
+                + [("standard", name) for name in sorted(documented, key=str.casefold)]
                 + [("legacy", name) for name in sorted(old, key=str.casefold)] + self.folders)
 
     def save_profile(self, library, name, rings, open_section, replace=False):
