@@ -4,10 +4,10 @@ import json
 import math
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, QPointF, QSettings, QSignalBlocker, Qt, QTimer
+from PySide6.QtCore import QByteArray, QPointF, QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QVector3D
 from PySide6.QtWidgets import (
-    QApplication, QAbstractItemView, QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog,
+    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog,
     QFormLayout, QFrame, QHBoxLayout, QInputDialog, QLabel, QLineEdit,
     QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QSplitter,
     QTabWidget, QTableWidget, QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget,
@@ -219,9 +219,9 @@ class Workspace(QDialog):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_selection)
         self.timer.start(350)
-        QApplication.instance().aboutToQuit.connect(self.save_workspace)
 
-    # Only persist workspace preferences, never change the active model or global app settings.
+    # Keep workspace preferences only in memory for the current host process.
+    _session_workspaces = {}
     _workspace_fields = (
         "length", "lock_ratio", "sx", "sy", "rotate", "ox", "oy", "anchor", "mirror",
         "tag", "paint", "density", "cost", "cost_basis", "mark", "end", "distance",
@@ -230,7 +230,7 @@ class Workspace(QDialog):
     )
 
     def workspace_store(self):
-        return QSettings(str(self.catalog.base / "Workspace.ini"), QSettings.Format.IniFormat)
+        return self._session_workspaces.setdefault(str(self.catalog.base.resolve()), {})
 
     def save_workspace(self):
         store = self.workspace_store()
@@ -258,15 +258,14 @@ class Workspace(QDialog):
             state["parts"] = json.loads(json.dumps(self.parts))
         except (TypeError, ValueError):
             pass
-        store.setValue("state", json.dumps(state, ensure_ascii=False))
-        store.setValue("geometry", self.saveGeometry())
-        store.setValue("splitter", self.split.saveState())
-        store.sync()
+        store["state"] = json.dumps(state, ensure_ascii=False)
+        store["geometry"] = self.saveGeometry()
+        store["splitter"] = self.split.saveState()
 
     def restore_workspace(self):
         store = self.workspace_store()
         try:
-            state = json.loads(store.value("state", "{}"))
+            state = json.loads(store.get("state", "{}"))
         except (TypeError, ValueError):
             state = {}
         if not isinstance(state, dict):
@@ -310,10 +309,10 @@ class Workspace(QDialog):
         tab = state.get("tab", 0)
         if type(tab) is int and 0 <= tab < self.tabs.count():
             self.tabs.setCurrentIndex(tab)
-        geometry = store.value("geometry")
+        geometry = store.get("geometry")
         if isinstance(geometry, QByteArray) and not geometry.isEmpty():
             self.restoreGeometry(geometry)
-        splitter = store.value("splitter")
+        splitter = store.get("splitter")
         if isinstance(splitter, QByteArray) and not splitter.isEmpty():
             self.split.restoreState(splitter)
 
