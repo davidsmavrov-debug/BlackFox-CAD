@@ -4,10 +4,10 @@ import json
 import math
 from pathlib import Path
 
-from PySide6.QtCore import QPointF, QSignalBlocker, Qt, QTimer
+from PySide6.QtCore import QByteArray, QPointF, QSettings, QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QVector3D
 from PySide6.QtWidgets import (
-    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog,
+    QApplication, QAbstractItemView, QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog,
     QFormLayout, QFrame, QHBoxLayout, QInputDialog, QLabel, QLineEdit,
     QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QSplitter,
     QTabWidget, QTableWidget, QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget,
@@ -167,7 +167,7 @@ class Workspace(QDialog):
         head.addWidget(self.status)
         layout.addLayout(head)
 
-        split = QSplitter()
+        split = self.split = QSplitter()
         layout.addWidget(split, 1)
         browser = QWidget()
         left = QVBoxLayout(browser)
@@ -213,12 +213,113 @@ class Workspace(QDialog):
         self.library.currentIndexChanged.connect(self.refresh_results)
         self.search.textChanged.connect(self.refresh_results)
         self.results.currentItemChanged.connect(self.choose_entry)
-        self.refresh_libraries(("europe", "IPE"))
+        self.restore_workspace()
         self.update_selection()
         self.tabs.currentChanged.connect(lambda _: self.refresh_model_lists())
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_selection)
         self.timer.start(350)
+        QApplication.instance().aboutToQuit.connect(self.save_workspace)
+
+    # Only persist workspace preferences, never change the active model or global app settings.
+    _workspace_fields = (
+        "length", "lock_ratio", "sx", "sy", "rotate", "ox", "oy", "anchor", "mirror",
+        "tag", "paint", "density", "cost", "cost_basis", "mark", "end", "distance",
+        "split_distance", "assembly_name", "assembly_description", "assembly_end",
+        "assembly_change", "assembly_split",
+    )
+
+    def workspace_store(self):
+        return QSettings(str(self.catalog.base / "Workspace.ini"), QSettings.Format.IniFormat)
+
+    def save_workspace(self):
+        store = self.workspace_store()
+        library = self.library.currentData()
+        values = {}
+        for name in self._workspace_fields:
+            field = getattr(self, name)
+            if isinstance(field, QDoubleSpinBox):
+                values[name] = field.value()
+            elif isinstance(field, QCheckBox):
+                values[name] = field.isChecked()
+            elif isinstance(field, QComboBox):
+                values[name] = field.currentText()
+            elif isinstance(field, QLineEdit):
+                values[name] = field.text()
+        state = dict(
+            library={"folder": str(library)} if isinstance(library, Path) else library,
+            search=self.search.text(), profile=self.current.name if self.current else None,
+            profile_library=self.current.library if self.current else None,
+            profile_path=str(self.current.path) if self.current and self.current.path else None,
+            tab=self.tabs.currentIndex(), values=values,
+        )
+        # Assembly recipes are already JSON-compatible; keep local unsaved recipe drafts too.
+        try:
+            state["parts"] = json.loads(json.dumps(self.parts))
+        except (TypeError, ValueError):
+            pass
+        store.setValue("state", json.dumps(state, ensure_ascii=False))
+        store.setValue("geometry", self.saveGeometry())
+        store.setValue("splitter", self.split.saveState())
+        store.sync()
+
+    def restore_workspace(self):
+        store = self.workspace_store()
+        try:
+            state = json.loads(store.value("state", "{}"))
+        except (TypeError, ValueError):
+            state = {}
+        if not isinstance(state, dict):
+            state = {}
+        library = state.get("library", ("europe", "CHS-CF"))
+        if isinstance(library, dict) and isinstance(library.get("folder"), str):
+            library = Path(library["folder"])
+        elif isinstance(library, list):
+            library = tuple(library)
+        if library != "all" and library not in self.catalog.libraries():
+            library = ("europe", "CHS-CF")
+        self.search.setText(state.get("search", "") if isinstance(state.get("search", ""), str) else "")
+        self.refresh_libraries(library)
+        wanted = state.get("profile", "CHS 21.3x1.5")
+        for i in range(self.results.count()):
+            entry = self.results.item(i).data(ROLE)
+            if (entry.name == wanted
+                    and entry.library == state.get("profile_library", entry.library)
+                    and (str(entry.path) if entry.path else None) == state.get("profile_path")):
+                self.results.setCurrentRow(i)
+                break
+        values = state.get("values", {})
+        if isinstance(values, dict):
+            for name in self._workspace_fields:
+                field = getattr(self, name)
+                value = values.get(name)
+                if isinstance(field, QDoubleSpinBox) and type(value) in (float, int) and math.isfinite(value):
+                    field.setValue(value)
+                elif isinstance(field, QCheckBox) and isinstance(value, bool):
+                    field.setChecked(value)
+                elif isinstance(field, QComboBox) and isinstance(value, str) and field.findText(value) >= 0:
+                    field.setCurrentText(value)
+                elif isinstance(field, QLineEdit) and isinstance(value, str):
+                    field.setText(value)
+        self.sync_scale()
+        parts = state.get("parts")
+        if isinstance(parts, list) and all(isinstance(part, dict) and isinstance(part.get("name"), str)
+                                          and part.get("kind") in ("rail", "component") for part in parts):
+            self.parts = parts
+            self.refresh_parts()
+        tab = state.get("tab", 0)
+        if type(tab) is int and 0 <= tab < self.tabs.count():
+            self.tabs.setCurrentIndex(tab)
+        geometry = store.value("geometry")
+        if isinstance(geometry, QByteArray) and not geometry.isEmpty():
+            self.restoreGeometry(geometry)
+        splitter = store.value("splitter")
+        if isinstance(splitter, QByteArray) and not splitter.isEmpty():
+            self.split.restoreState(splitter)
+
+    def closeEvent(self, event):
+        self.save_workspace()
+        super().closeEvent(event)
 
     def update_selection(self):
         scene = self.viewport.scene
