@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from PySide6.QtCore import QPointF, QSignalBlocker, Qt, QTimer
-from PySide6.QtGui import QPainter, QPainterPath, QPalette, QPen, QVector3D
+from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QVector3D
 from PySide6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog,
     QFormLayout, QFrame, QHBoxLayout, QInputDialog, QLabel, QLineEdit,
@@ -33,6 +33,29 @@ ANCHORS = {"Source origin": (None, None), "Center": (0.5, 0.5)}
 for row, y in (("Bottom", 0), ("Middle", 0.5), ("Top", 1)):
     for col, x in (("left", 0), ("center", 0.5), ("right", 1)):
         ANCHORS.setdefault(f"{row} {col}", (x, y))
+
+
+def profile_builder_icon():
+    # Match the Rhino Profile Builder's 24-unit steel-section mark.
+    icon = QIcon()
+    shape = QPolygonF([QPointF(x, y) for x, y in (
+        (5, 5), (19, 5), (19, 8), (14, 9), (14, 15), (19, 16),
+        (19, 19), (5, 19), (5, 16), (10, 15), (10, 9), (5, 8),
+    )])
+    for size in (16, 24, 32, 48, 64):
+        pixmap = QPixmap(size, size)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.scale(size / 24, size / 24)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(21, 46, 74))
+        painter.drawEllipse(QPointF(12, 12), 12, 12)
+        painter.setBrush(QColor(229, 241, 252))
+        painter.drawPolygon(shape)
+        painter.end()
+        icon.addPixmap(pixmap)
+    return icon
 
 
 def number(low, high, value=0, decimals=2):
@@ -120,6 +143,7 @@ class Workspace(QDialog):
         self.report_groups = []
         self.report_mode = "all"
         self.setWindowTitle("Profile Builder")
+        self.setWindowIcon(profile_builder_icon())
         self.setMinimumSize(820, 630)
         self.resize(1040, 760)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
