@@ -71,7 +71,7 @@ A reusable **.igz** profile contains one XY face with optional holes, or one ope
 
 If you add or edit files separately, click **Refresh**. **Remove from catalog** forgets the folder and leaves its files on disk. **Open profile file** lets you try a single IGZ without registering a library.
 
-The public release includes **12,393 profiles across 114 libraries**: 1,792 European steel sections, 8,739 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the source's standard edition. Its EN 10365 series use the 2017 designation. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
+The public release includes **10,531 documented profiles across 83 libraries**: 1,792 European steel sections, 8,739 additional documented international steel, aluminium and timber sections. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the source's standard edition. Its EN 10365 series use the 2017 designation. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
 
 ## Measure and export
 
@@ -100,7 +100,7 @@ Use **Assign marks** for numbered labels and **Show missing cost** to find entri
 
 ## Verification status
 
-Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in profile catalogs, straight and multi-span builds, profile folders, native save and reopen, assembly recipes, editing, and reports. The straight tube and two-leg elbow were also compared against measurements from SketchUp Profile Builder 2.
+Tested on Windows with IngeTrazo 0.6.6. The release checks covered the built-in profile catalogs, straight and multi-span builds, profile folders, native save and reopen, assembly recipes, editing, and reports. The straight tube and two-leg elbow were also compared against measurements from SketchUp Profile Builder 2.
 
 ## Support
 
@@ -109,7 +109,7 @@ Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in
 
 ## Documented international sections
 
-Sources, dimensions, standard references and attribution: [Standardized sources](blackfox_profile_builder/Standardized%20SOURCES.md) and [license notices](blackfox_profile_builder/Standardized%20LICENSES.txt). 1,432 older matching entries were replaced; unmatched legacy entries retained. All 8,739 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.
+Sources, dimensions, standard references and attribution: [Standardized sources](blackfox_profile_builder/Standardized%20SOURCES.md) and [license notices](blackfox_profile_builder/Standardized%20LICENSES.txt). All legacy libraries are excluded from the public edition; the private edition retains them. All 8,739 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.
 
 
 GOST expansion: 5,235 validated sections from 25 series. 123 matching GOST R 57837-2017 I/H sections replaced by identical dimensional designations in current GOST 35087-2024. The catalog retains exact published edition labels.
