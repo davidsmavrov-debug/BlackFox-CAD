@@ -1,0 +1,116 @@
+[
+  [
+    "GOST · Channels Light",
+    "14Л*",
+    "area difference",
+    0.0457
+  ],
+  [
+    "GOST · Cold Formed Channel Equal",
+    "145x65x3 R7",
+    "area difference",
+    0.0829
+  ],
+  [
+    "GOST · Cold Formed Channel Equal",
+    "160x40x5 R12",
+    "area difference",
+    -0.0844
+  ],
+  [
+    "GOST · Cold Formed Channel Unequal",
+    "32x22x12x3 R7",
+    "area difference",
+    0.0511
+  ],
+  [
+    "GOST · Cold Formed Channel Unequal",
+    "32x50x20x4 R10",
+    "area difference",
+    0.0405
+  ],
+  [
+    "GOST · Cold Formed Angles Equal",
+    "80x80x6 R9",
+    "area difference",
+    -0.5282
+  ],
+  [
+    "GOST · CHS Welded",
+    "18x1.6",
+    "area difference",
+    -0.1
+  ],
+  [
+    "GOST · CHS Welded",
+    "18x1.8",
+    "area difference",
+    -0.0886
+  ],
+  [
+    "GOST · CHS Welded",
+    "88x1.6",
+    "area difference",
+    0.062
+  ],
+  [
+    "GOST · CHS Welded",
+    "88x1.8",
+    "area difference",
+    0.0629
+  ],
+  [
+    "GOST · CHS Welded",
+    "88x2",
+    "area difference",
+    0.0604
+  ],
+  [
+    "GOST · CHS Welded",
+    "88x2.2",
+    "area difference",
+    0.0628
+  ],
+  [
+    "GOST · CHS Welded",
+    "88x2.5",
+    "area difference",
+    0.0627
+  ],
+  [
+    "GOST · CHS Welded",
+    "88x2.8",
+    "area difference",
+    0.0619
+  ],
+  [
+    "GOST · CHS Welded",
+    "508x16",
+    "area difference",
+    0.0645
+  ],
+  [
+    "GOST · CHS Welded",
+    "720x25",
+    "area difference",
+    0.0401
+  ],
+  [
+    "GOST · CHS Welded",
+    "720x26",
+    "area difference",
+    0.0385
+  ],
+  [
+    "GOST · CHS Welded",
+    "720x27",
+    "area difference",
+    0.0369
+  ],
+  [
+    "GOST · CHS Welded",
+    "720x28",
+    "area difference",
+    0.0355
+  ]
+]

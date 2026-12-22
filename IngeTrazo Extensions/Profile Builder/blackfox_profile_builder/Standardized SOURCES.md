@@ -21,3 +21,20 @@ Additional European standard dimensional series:
 - BS EN 10365:2017 universal bearing piles: [British Steel dimensional reference](https://britishsteel.co.uk/media/fvpf4ygw/british-steel-universal-bearing-piles-datasheet.pdf). Numeric standardized dimensions only, independently generated outlines.
 
 - Aluminum Association standard extruded channels and symmetrical I-beams, 35 nominal dimensional shapes. [Kaiser Aluminum public technical datasheet](https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1006/Kaiser_Aluminum_Shapes_Soft_Alloy.pdf), Tables 13.3 and 13.4, reproducing Aluminum Standards and Data (2006). Only numeric dimensions used to generate original profiles. EN 755-9 defines manufacturing tolerance rather than a unique catalog of proprietary die shapes. Select appropriate aluminium density/material separately.
+
+
+## Expanded GOST collection (December 2026)
+
+5,235 validated geometry entries across 25 families. Numeric dimensions and reference areas/masses from the following publicly accessible standard tables, not copied drawings. Geometry regenerated independently. GOST R 57837-2017 was superseded on 1 December 2024; 123 matching sections have identical nominal dimensions in GOST 35087-2024 and are no longer duplicated.
+
+- GOST 35087-2024 I/H sections: https://protect.gost.ru/gost/details/63278470-4edb-4de1-88ca-2da45c12d7d4 ; https://metalguide.ru/sortament/dvutavr-gost-35087 ; https://meganorm.ru/mega_doc/norm_update_04112024/gost_gosudarstvennyj-standart/0/gost_35087-2024_mezhgosudarstvennyy_standart_dvutavry.html
+- GOST 8240-97 hot rolled channels: https://metalguide.ru/sortament/shveller-u ; https://metalguide.ru/sortament/shveller-p ; https://metalguide.ru/sortament/shveller-e-l-s ; https://www.dvimet.ru/sparavochnik/sortovoj-metalloprokat/shveller-gosty/gost-8240-97.html
+- GOST 8509-93 and 8510-86 angles: https://metalguide.ru/sortament/ugolok-ravnopolochnyj ; https://metalguide.ru/sortament/ugolok-neravnopolochnyj
+- GOST 8278-83 and 8281-80 cold-formed channels: https://metalguide.ru/sortament/shveller-gnutyj ; https://metalguide.ru/sortament/shveller-gnutyj-neravnopolochnyj
+- GOST 19771-93 and 19772-93 cold-formed angles: https://metalguide.ru/sortament/ugolok-gnutyj-ravnopolochnyj ; https://metalguide.ru/sortament/ugolok-gnutyj-neravnopolochnyj
+- GOST 13229-78 Z sections: https://metalguide.ru/sortament/profil-z-gnutyj
+- GOST 30245-2003 hollow sections: https://metalguide.ru/sortament/truba-profilnaya-kvadratnaya ; https://metalguide.ru/sortament/truba-profilnaya-pryamougolnaya ; https://meganorm.ru/Data2/1/4294814/4294814553.htm
+- GOST 10704-91 welded and GOST 8732-2025 seamless pipes: https://metalguide.ru/sortament/truba-elektrosvarnaya ; https://metalguide.ru/sortament/truba-besshovnaya ; https://meganorm.ru/Data2/1/4294852/4294852689.htm
+- GOST 2590-2006 round, 2591-2006 square and 103-2006 flat bars: https://metalguide.ru/sortament/krug ; https://metalguide.ru/sortament/kvadrat ; https://metalguide.ru/sortament/polosa
+
+Nominal radii and slope are CAD approximations where the standard gives a tolerance. 19 inconsistent reference-dimension/area rows excluded during generation; any failed native geometry rows are excluded as well. Steel grades, section tolerances, material selection, and engineering calculations must be verified against the relevant specification and actual stock.

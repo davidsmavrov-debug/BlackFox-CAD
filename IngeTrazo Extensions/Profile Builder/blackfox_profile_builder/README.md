@@ -24,7 +24,7 @@ The **Help** tab explains each workflow. **About** shows the version, credits, a
 
 ## Section catalog
 
-The public release includes **7,281 profiles across 90 libraries**: 1,792 European steel sections, 3,627 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
+The public release includes **12,393 profiles across 114 libraries**: 1,792 European steel sections, 8,739 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)
 
 The extension reads local IGZ profile libraries. Assembly recipes reference their repeating component files. Keep those files with the recipe when sharing it. SketchUp assembly recipes and PLB libraries are outside the import workflow.
 
@@ -37,4 +37,7 @@ Created by **David Mavrov** with development assistance from ChatGPT (OpenAI). B
 
 ## Documented international sections
 
-Sources, dimensions, standard references and attribution: [Standardized sources](Standardized%20SOURCES.md) and [license notices](Standardized%20LICENSES.txt). 1,309 older matching entries were replaced; unmatched legacy entries retained. All 3,627 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.
+Sources, dimensions, standard references and attribution: [Standardized sources](Standardized%20SOURCES.md) and [license notices](Standardized%20LICENSES.txt). 1,432 older matching entries were replaced; unmatched legacy entries retained. All 8,739 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.
+
+
+GOST expansion: 5,235 validated sections from 25 series. 123 matching GOST R 57837-2017 I/H sections replaced by identical dimensional designations in current GOST 35087-2024. The catalog retains exact published edition labels.

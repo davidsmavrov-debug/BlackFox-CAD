@@ -14,7 +14,7 @@ An assembly combines swept rails and repeating native IGZ components. Configure 
 
 ## Profiles and libraries
 
-The public release includes **7,281 profiles across 90 libraries**: 1,792 European steel sections, 3,627 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. Use **Libraries** to add your own local folders of native IGZ sections or create a profile from geometry or dimensions. The **Help** tab explains each workflow. The [full guide](https://github.com/davidsmavrov-debug/BlackFox-CAD/tree/main/IngeTrazo%20Extensions/Profile%20Builder) includes a first-beam walkthrough, a railing example, and troubleshooting.
+The public release includes **12,393 profiles across 114 libraries**: 1,792 European steel sections, 8,739 additional documented international steel, aluminium and timber sections, and remaining regional steel stock. Profiles are sorted by nominal or measured size, with numbered designations in natural order. Users can register their own native IGZ profile folders. Use **Libraries** to add your own local folders of native IGZ sections or create a profile from geometry or dimensions. The **Help** tab explains each workflow. The [full guide](https://github.com/davidsmavrov-debug/BlackFox-CAD/tree/main/IngeTrazo%20Extensions/Profile%20Builder) includes a first-beam walkthrough, a railing example, and troubleshooting.
 
 ## Credits and licenses
 
@@ -34,4 +34,7 @@ Tested on Windows with IngeTrazo 0.6.6. The release checks covered both built-in
 
 ## Documented international sections
 
-Sources, dimensions, standard references and attribution: [Standardized sources](blackfox_profile_builder/Standardized%20SOURCES.md) and [license notices](blackfox_profile_builder/Standardized%20LICENSES.txt). 1,309 older matching entries were replaced; unmatched legacy entries retained. All 3,627 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.
+Sources, dimensions, standard references and attribution: [Standardized sources](blackfox_profile_builder/Standardized%20SOURCES.md) and [license notices](blackfox_profile_builder/Standardized%20LICENSES.txt). 1,432 older matching entries were replaced; unmatched legacy entries retained. All 8,739 newly generated public sections passed native IngeTrazo and Rhino straight-solid geometry checks.
+
+
+GOST expansion: 5,235 validated sections from 25 series. 123 matching GOST R 57837-2017 I/H sections replaced by identical dimensional designations in current GOST 35087-2024. The catalog retains exact published edition labels.
