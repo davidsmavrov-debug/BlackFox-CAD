@@ -6,7 +6,8 @@ $headers = @{ Accept = 'application/vnd.github+json'; 'User-Agent' = 'BlackFox-C
 $uri = 'https://api.github.com/repos/davidsmavrov-debug/BlackFox-CAD/releases'
 $page = 1
 do {
-    $releases = @(Invoke-RestMethod ("${uri}?per_page=100&page=$page") -Headers $headers -ErrorAction Stop)
+    $response = Invoke-RestMethod ("${uri}?per_page=100&page=$page") -Headers $headers -ErrorAction Stop
+    $releases = @($response)
     foreach ($release in $releases) {
         foreach ($asset in $release.assets) {
             if ($asset.name -match '-catalog\.(zip|py)$') {
