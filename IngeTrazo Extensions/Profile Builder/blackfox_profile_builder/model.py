@@ -101,6 +101,21 @@ def axis_path(length, origin=(0, 0, 0)):
     return [start, start + QVector3D(length, 0, 0)]
 
 
+def configure_profile_softening(group, enabled=True, degrees=30):
+    """Set native edge flags on newly generated geometry, before it enters the model."""
+    from core.history import soften_by_angle
+    if enabled:
+        soften, harden = soften_by_angle(group.mesh.edges, degrees, coplanar=True)
+        for edge in soften:
+            edge.soft = True
+        for edge in harden:
+            edge.soft = False
+    else:
+        for edge in group.mesh.edges:
+            edge.soft = False
+    return group
+
+
 def new_member(name, rings, path, closed, **settings):
     geometry = {key: value for key, value in settings.items()
                 if key in ("scale", "angle", "offset", "open_section", "anchor", "mirror", "caps")}
@@ -109,12 +124,13 @@ def new_member(name, rings, path, closed, **settings):
         group.xform = QMatrix4x4()
     group.component = False
     apply_attributes(group, settings)
+    configure_profile_softening(group, settings.get("soften_curves", True), settings.get("soften_angle", 30))
     return group
 
 
 def apply_attributes(group, settings):
     data = recipe(group)
-    for key in ("density", "unit_cost", "cost_basis", "cost_override", "mark", "tag", "paint"):
+    for key in ("density", "unit_cost", "cost_basis", "cost_override", "mark", "tag", "paint", "soften_curves", "soften_angle"):
         if key in settings:
             data[key] = settings[key]
     if "tag" in settings:

@@ -21,7 +21,7 @@ from .geometry import (
     slice_path, stations_along, transform_section,
 )
 from .model import (
-    REPORT_HEADERS, assembly_members, assembly_recipe, axis_path, load_component, local_point, members,
+    REPORT_HEADERS, assembly_members, assembly_recipe, axis_path, configure_profile_softening, load_component, local_point, members,
     new_member, rebuild, rebuild_assembly, recipe, report_row, selected_path, selected_section,
     transaction, trim_plane, trim_solid, vector_path, write_report, write_html_report,
 )
@@ -226,7 +226,7 @@ class Workspace(QDialog):
         "length", "lock_ratio", "sx", "sy", "rotate", "ox", "oy", "anchor", "mirror",
         "tag", "paint", "density", "cost", "cost_basis", "mark", "end", "distance",
         "split_distance", "assembly_name", "assembly_description", "assembly_end",
-        "assembly_change", "assembly_split", "soften_angle", "soften_coplanar",
+        "assembly_change", "assembly_split", "soften_angle", "soften_coplanar", "soften_curves",
     )
 
     def workspace_store(self):
@@ -604,6 +604,12 @@ class Workspace(QDialog):
         self.anchor = QComboBox()
         self.anchor.addItems(ANCHORS)
         self.mirror = QCheckBox("Mirror horizontally")
+        self.soften_curves = QCheckBox("Soften curved seams")
+        self.soften_curves.setChecked(True)
+        self.soften_curves.setToolTip("Smooth shallow and coplanar seams on new profile members; keep sharp creases. Adjust the angle in Members.")
+        finish = QHBoxLayout()
+        finish.addWidget(self.mirror)
+        finish.addWidget(self.soften_curves)
         self.sy.setEnabled(False)
         self.tag = QComboBox()
         self.paint = QComboBox()
@@ -618,7 +624,7 @@ class Workspace(QDialog):
         for label, field in (
             ("Straight length (mm)", self.length), ("Placement point", self.anchor),
             ("Rotation (°)", self.rotate), ("Width / Height", dimensions), ("Scale X / Y", scales),
-            ("Offset X / Y (mm)", offsets), ("", self.mirror),
+            ("Offset X / Y (mm)", offsets), ("", finish),
             ("Tag", self.tag), ("Material", self.paint), ("Mark", self.mark),
             ("Density (kg/m³)", self.density), ("Unit cost / basis", costs),
         ):
@@ -687,7 +693,8 @@ class Workspace(QDialog):
             mirror=self.mirror.isChecked(), open_section=opened, tag=self.tag.currentText(),
             paint=self.paint.currentText(), paint_attrs=self.paint.currentData(),
             density=self.density.value(), unit_cost=self.cost.value(), cost_basis=self.cost_basis.currentText(),
-            mark=self.mark.text().strip(),
+            mark=self.mark.text().strip(), soften_curves=self.soften_curves.isChecked(),
+            soften_angle=self.soften_angle.value(),
         )
 
     def build(self, selected):
@@ -850,6 +857,7 @@ class Workspace(QDialog):
             def make(points, closed):
                 group = revolve_section(name + " · Revolve", rings, *points, sides, sweep, opened)
                 group.layer = self.tag.currentText() or None
+                configure_profile_softening(group, self.soften_curves.isChecked(), self.soften_angle.value())
                 transaction(self.viewport, add=[group])
 
             if pick_axis:
@@ -884,7 +892,7 @@ class Workspace(QDialog):
                             ("Select matching members", self.select_matching)])
         action_row(layout, [("Expand path selection", self.expand_path)])
         soften = QHBoxLayout()
-        self.soften_angle = number(0, 180, 20, 1)
+        self.soften_angle = number(0, 180, 30, 1)
         self.soften_angle.setSuffix("°")
         self.soften_coplanar = QCheckBox("Coplanar seams")
         soften.addWidget(QLabel("Soften angle"))
@@ -961,6 +969,8 @@ class Workspace(QDialog):
             anchor = tuple(data.get("anchor", (None, None)))
             self.anchor.setCurrentText(next((key for key, value in ANCHORS.items() if value == anchor), "Source origin"))
             self.mirror.setChecked(data.get("mirror", False))
+            self.soften_curves.setChecked(data.get("soften_curves", True))
+            self.soften_angle.setValue(data.get("soften_angle", 30))
             self.tag.setCurrentText(member.layer or "")
             self.paint.setCurrentText(data.get("paint", ""))
             self.mark.setText(data.get("mark", ""))
