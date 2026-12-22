@@ -22,8 +22,6 @@ The package includes the Python source and section catalog. It runs with IngeTra
 
 The **Help** tab explains each workflow. **About** shows the version, credits, and license.
 
-![BlackFox Profile Builder catalog preview](blackfox_profile_builder.webp)
-
 ## Section catalog
 
 The community package includes **1,792 European sections** across 16 families, including IPE, HE, channels, angles, and hollow sections. The catalog displays the standard edition reported by the source. The EN 10365 entries use the 2017 designation in the dataset. Arc outlines are tessellated when modeled. [Steel Section Database and its data conventions](https://github.com/ulmewix/Steel_Section_Database/tree/524172a3fff6a2c4da03f56a577402aa3a88876a)

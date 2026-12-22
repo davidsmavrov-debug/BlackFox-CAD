@@ -12,6 +12,8 @@ Free and open-source CAD and engineering tools.
 
 - [BlackFox Profile Builder v1.0.0](IngeTrazo%20Extensions/Profile%20Builder) builds profile members and assemblies along paths, manages native IGZ profile libraries, and exports quantities.
 
+[IngeTrazo catalog download counts](tools/Catalog%20downloads.md)
+
 ## Support
 
 [Support David Mavrov on Ko-fi](https://ko-fi.com/davidmavrov)
