@@ -898,16 +898,20 @@ class Workspace(QDialog):
         soften.addWidget(QLabel("Soften angle"))
         soften.addWidget(self.soften_angle)
         soften.addWidget(self.soften_coplanar)
-        button = QPushButton("Soften selected profiles")
-        button.setToolTip("Select whole groups in the model. Smooth shallow seams without opening them; sharp corners stay visible.")
-        button.clicked.connect(self.soften_profiles)
-        soften.addWidget(button)
+        soften.addStretch()
         layout.addLayout(soften)
+        actions = action_row(layout, [("Soften selected profiles", self.soften_profiles),
+                                      ("Harden selected profiles", self.harden_profiles)])
+        actions.itemAt(0).widget().setToolTip("Smooth shallow seams of selected groups without opening them; sharp corners stay visible.")
+        actions.itemAt(1).widget().setToolTip("Restore all softened edges of selected groups, including coplanar seams.")
         layout.addStretch()
 
-    def soften_profiles(self):
+    def harden_profiles(self):
+        self.soften_profiles(harden=True)
+
+    def soften_profiles(self, harden=False):
         try:
-            from core.history import soften_by_angle_command
+            from core.history import SoftenEdgesCommand, soften_by_angle_command
             scene = self.viewport.scene
             selected = [group for group in scene.groups if group in scene.selection
                         and isinstance(group, Group) and not group.locked and not group.hidden]
@@ -931,16 +935,23 @@ class Workspace(QDialog):
             edges = [edge for mesh in meshes.values() for edge in mesh.edges]
             if not edges:
                 raise ValueError("No independent editable edges found. Linked components may need to be made unique.")
-            command = soften_by_angle_command(edges, self.soften_angle.value(), self.soften_coplanar.isChecked())
+            if harden:
+                changed = [edge for edge in edges if edge.soft]
+                command = SoftenEdgesCommand(changed, soft=False) if changed else None
+            else:
+                command = soften_by_angle_command(edges, self.soften_angle.value(), self.soften_coplanar.isChecked())
             if command is not None:
                 self.viewport.history.execute(command)
                 if self.viewport.history.last_error or self.viewport.history.last_rejected:
-                    raise ValueError("IngeTrazo could not soften the selection.")
+                    raise ValueError("IngeTrazo could not change edge softening for the selection.")
                 self.viewport.notify_scene_changed()
             scene.clear_selection()
             self.viewport.update()
-            self.edit_info.setText(f"{sum(bool(edge.soft) for edge in edges)} of {len(edges)} edges soft. "
-                                   "Sharp corners and boundary edges are preserved at the chosen angle.")
+            if harden:
+                self.edit_info.setText(f"All {len(edges)} selected edges are hard. The original edges are visible again.")
+            else:
+                self.edit_info.setText(f"{sum(bool(edge.soft) for edge in edges)} of {len(edges)} edges soft. "
+                                       "Sharp corners and boundary edges are preserved at the chosen angle.")
         except Exception as error:
             self.error(error)
 
