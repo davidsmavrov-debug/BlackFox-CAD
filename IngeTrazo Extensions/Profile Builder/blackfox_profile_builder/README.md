@@ -3,11 +3,15 @@
 
 Free and open-source profile modeling for [IngeTrazo](https://ingetrazo.com/). Sweep sections along a path, assemble repeating components, organize native IGZ profile libraries, and take off quantities.
 
+## GOST source notice
+
+**GOST source and terms of use:** [MetalGuide](https://metalguide.ru/sortament) identifies its catalog as numerical tables derived from GOST standards. BlackFox used nominal dimensions and reference areas/masses to generate original CAD profiles; it did not copy the site's drawings, text, layout or software. No explicit redistribution licence for MetalGuide's compiled tables could be verified, and no such permission is claimed. BlackFox's GPL-3.0-only licence applies to its original code and contributions, not third-party rights. We will comply with valid rights-holder removal requests. [Detailed sources](Standardized%20SOURCES.md).
+
 ## Install
 
 Tested with **IngeTrazo 0.6.6 on Windows**. When the extension is listed in IngeTrazo, use **Extensions → Manage extensions** and search for **Profile Builder**.
 
-For manual installation, download **BlackFox_Profile_Builder_1.0.0.zip** from the release assets. In IngeTrazo, open **Extensions → Open extensions folder** and extract the ZIP there. Keep the **blackfox_profile_builder** folder intact so its **__init__.py** sits directly inside it. Restart IngeTrazo and choose **Extensions → Profile Builder**.
+For manual installation, download the public Profile Builder ZIP from the release assets. In IngeTrazo, open **Extensions → Open extensions folder** and extract the ZIP there. Keep the **blackfox_profile_builder** folder intact so its **__init__.py** sits directly inside it. Restart IngeTrazo and choose **Extensions → Profile Builder**.
 
 The package includes the Python source and section catalog. It runs with IngeTrazo's bundled dependencies and requires no separate installation or account.
 
