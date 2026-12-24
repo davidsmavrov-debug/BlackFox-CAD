@@ -6,6 +6,10 @@ BlackFox Profile Builder is a free, open-source extension for [IngeTrazo](https:
 
 It also builds assemblies, such as a railing made from swept rails and repeating posts, and produces quantity and cost reports from the model.
 
+## GOST source notice
+
+**GOST source and terms of use:** [MetalGuide](https://metalguide.ru/sortament) identifies its catalog as numerical tables derived from GOST standards. BlackFox used nominal dimensions and reference areas/masses to generate original CAD profiles; it did not copy the site's drawings, text, layout or software. No explicit redistribution licence for MetalGuide's compiled tables could be verified, and no such permission is claimed. BlackFox's GPL-3.0-only licence applies to its original code and contributions, not third-party rights. We will comply with valid rights-holder removal requests. [Detailed sources](blackfox_profile_builder/Standardized%20SOURCES.md).
+
 ## Install
 
 Tested with **IngeTrazo 0.6.6 on Windows**. When the catalog entry is available, search for **Profile Builder** under **Extensions → Manage extensions**.
