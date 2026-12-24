@@ -14,7 +14,7 @@ It also builds assemblies, such as a railing made from swept rails and repeating
 
 Tested with **IngeTrazo 0.6.6 on Windows**. When the catalog entry is available, search for **Profile Builder** under **Extensions → Manage extensions**.
 
-For manual installation, download [BlackFox_Profile_Builder_1.0.0.zip](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.0/BlackFox_Profile_Builder_1.0.0.zip) and its [SHA-256 checksum](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.0/BlackFox_Profile_Builder_1.0.0.zip.sha256). In IngeTrazo, choose **Extensions → Open extensions folder** and extract the ZIP there. Keep the **blackfox_profile_builder** folder intact so **__init__.py** sits directly inside it. Restart IngeTrazo and open **Extensions → Profile Builder**.
+For manual installation, download [BlackFox_Profile_Builder_1.0.0-review2.zip](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.0-review2/BlackFox_Profile_Builder_1.0.0-review2.zip) and its [SHA-256 checksum](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.0-review2/BlackFox_Profile_Builder_1.0.0-review2.zip.sha256). In IngeTrazo, choose **Extensions → Open extensions folder** and extract the ZIP there. Keep the **blackfox_profile_builder** folder intact so **__init__.py** sits directly inside it. Restart IngeTrazo and open **Extensions → Profile Builder**.
 
 The extension uses IngeTrazo's bundled dependencies and works with local files. The **Help** tab provides instructions in the workspace. **About** shows the version, credits, and license.
 
