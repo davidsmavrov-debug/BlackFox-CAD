@@ -1,4 +1,4 @@
-# BlackFox Profile Builder v1.0.0
+# BlackFox Profile Builder v1.0.1
 
 ![BlackFox Profile Builder](BlackFox%20Profile%20Builder%20-%20GitHub%20logo.png)
 
@@ -14,7 +14,7 @@ It also builds assemblies, such as a railing made from swept rails and repeating
 
 Tested with **IngeTrazo 0.6.6 on Windows**. When the catalog entry is available, search for **Profile Builder** under **Extensions → Manage extensions**.
 
-For manual installation, download [BlackFox_Profile_Builder_1.0.0-review2.zip](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.0-review2/BlackFox_Profile_Builder_1.0.0-review2.zip) and its [SHA-256 checksum](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.0-review2/BlackFox_Profile_Builder_1.0.0-review2.zip.sha256). In IngeTrazo, choose **Extensions → Open extensions folder** and extract the ZIP there. Keep the **blackfox_profile_builder** folder intact so **__init__.py** sits directly inside it. Restart IngeTrazo and open **Extensions → Profile Builder**.
+For manual installation, download [BlackFox_Profile_Builder_1.0.1.zip](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.1/BlackFox_Profile_Builder_1.0.1.zip) and its [SHA-256 checksum](https://github.com/davidsmavrov-debug/BlackFox-CAD/releases/download/profile-builder-v1.0.1/BlackFox_Profile_Builder_1.0.1.zip.sha256). In IngeTrazo, choose **Extensions → Open extensions folder** and extract the ZIP there. Keep the **blackfox_profile_builder** folder intact so **__init__.py** sits directly inside it. Restart IngeTrazo and open **Extensions → Profile Builder**.
 
 The extension uses IngeTrazo's bundled dependencies and works with local files. The **Help** tab provides instructions in the workspace. **About** shows the version, credits, and license.
 
@@ -117,3 +117,8 @@ Sources, dimensions, standard references and attribution: [Standardized sources]
 
 
 GOST expansion: 5,235 validated sections from 25 series. 123 matching GOST R 57837-2017 I/H sections replaced by identical dimensional designations in current GOST 35087-2024. The catalog retains exact published edition labels.
+
+
+## Revolve improvements in v1.0.1
+
+A new Axis clearance control (millimetres, nearest section boundary to axis) makes hollow and rounded sections practical to revolve around an edge or a picked axis. The suggested positive gap is editable; zero preserves valid previous placements. The sweep accepts either sign, and collapsed/non-manifold geometry produces an actionable warning rather than a silently modified dimension. Full revolutions retain the inward orientation of the hollow cavity.

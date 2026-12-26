@@ -1,4 +1,4 @@
-# BlackFox Profile Builder v1.0.0
+# BlackFox Profile Builder v1.0.1
 
 
 Free and open-source profile modeling for [IngeTrazo](https://ingetrazo.com/). Sweep sections along a path, assemble repeating components, organize native IGZ profile libraries, and take off quantities.
@@ -45,3 +45,8 @@ Sources, dimensions, standard references and attribution: [Standardized sources]
 
 
 GOST expansion: 5,235 validated sections from 25 series. 123 matching GOST R 57837-2017 I/H sections replaced by identical dimensional designations in current GOST 35087-2024. The catalog retains exact published edition labels.
+
+
+## Revolve in 1.0.1
+
+Select an edge or pick two axis points. Set segments, signed sweep angle, and **Axis clearance (mm)**, measured radially from the nearest profile boundary to the axis. A positive clearance is suggested for hollow or rounded profiles close to the axis; choose any supported nonnegative distance. Zero keeps the previous axis placement when it produces a valid solid. If the mesh resolution cannot represent the requested clearance or angular step, increase the clearance or reduce segment count. The extension rejects collapsed or non-manifold solid revolutions instead of silently changing the dimension.

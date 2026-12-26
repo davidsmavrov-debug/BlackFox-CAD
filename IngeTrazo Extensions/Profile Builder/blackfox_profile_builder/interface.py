@@ -17,7 +17,7 @@ from core.mesh import Edge, Face
 
 from .catalog import Catalog, PACKAGE, safe_name, save_json, write_profile
 from .geometry import (
-    read_section, revolve_section, ring_bounds, ring_points, section_area, section_group, frame,
+    read_section, revolve_section, suggested_revolve_clearance, ring_bounds, ring_points, section_area, section_group, frame,
     slice_path, stations_along, transform_section,
 )
 from .model import (
@@ -850,11 +850,20 @@ class Workspace(QDialog):
             sides, ok = QInputDialog.getInt(self, "Revolve profile", "Segments", 48, 3, 360)
             if not ok:
                 return
-            sweep, ok = QInputDialog.getDouble(self, "Revolve profile", "Sweep (°)", 360, 1, 360, 1)
+            sweep, ok = QInputDialog.getDouble(self, "Revolve profile", "Sweep (°; negative reverses)", 360, -360, 360, 1)
+            if not ok:
+                return
+            if abs(sweep) < 1:
+                raise ValueError("Choose a sweep from -360 to -1 or 1 to 360 degrees.")
+            recommended = suggested_revolve_clearance(rings, sides, sweep, opened) * 1000
+            clearance, ok = QInputDialog.getDouble(
+                self, "Revolve profile", "Axis clearance (mm; nearest boundary to axis)",
+                recommended, 0, 1e7, 3)
             if not ok:
                 return
             def make(points, closed):
-                group = revolve_section(name + " · Revolve", rings, *points, sides, sweep, opened)
+                group = revolve_section(name + " — Revolve", rings, *points, sides, sweep,
+                                        opened, clearance / 1000)
                 group.layer = self.tag.currentText() or None
                 configure_profile_softening(group, self.soften_curves.isChecked(), self.soften_angle.value())
                 transaction(self.viewport, add=[group])

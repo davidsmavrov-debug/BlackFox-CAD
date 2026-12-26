@@ -382,23 +382,100 @@ def slice_path(path, start, end):
             + [path_station(path, stations, end)[0]])
 
 
-def revolve_section(name, rings, start, end, sides, sweep, open_section):
+def suggested_revolve_clearance(rings, sides, sweep, open_section=False):
+    """Offer an explicit clearance for rounded/holed profiles that meet the axis.
+
+    Distances are in model metres. A flat edge may legitimately coincide with
+    the axis, so retain the original zero clearance in the ordinary solid case.
+    """
+    left, _, _, _ = ring_bounds(rings)
+    radii = [max(0.0, x - left) for x, _ in rings[0]]
+    chord_factor = 2 * math.sin(math.radians(abs(sweep) / sides) / 2)
+    contact = sum(r <= 1e-10 for r in radii)
+    near_axis = any(1e-10 < radius and radius * chord_factor < .0002
+                    for radius in radii)
+    if len(rings) > 1 or contact == 1 or near_axis:
+        # Keep angular edges clear of IngeTrazo's 0.1 mm weld cells.
+        return max(.01, math.ceil(.0002 / chord_factor * 1000) / 1000)
+    return 0.0
+
+
+def _revolve_manifold(mesh):
+    """A closed solid requires two faces per edge AND a single fan per vertex."""
+    if not mesh.faces or any(len(edge.faces) != 2 or edge.faces[0] is edge.faces[1]
+                             for edge in mesh.edges):
+        return False
+    if any(len(face.loop) < 3 or any(len(hole) < 3 for hole in face.hole_loops)
+           for face in mesh.faces):
+        return False
+    for vertex in mesh.vertices:
+        incident = vertex.faces()
+        if not incident:
+            return False
+        adjacency = {face: set() for face in incident}
+        for edge in vertex.edges:
+            a, b = edge.faces
+            adjacency[a].add(b)
+            adjacency[b].add(a)
+        seen = set()
+        todo = [next(iter(incident))]
+        while todo:
+            face = todo.pop()
+            if face not in seen:
+                seen.add(face)
+                todo.extend(adjacency[face] - seen)
+        if seen != incident:
+            return False
+    return True
+
+
+def revolve_section(name, rings, start, end, sides, sweep, open_section,
+                    axis_clearance=0.0):
+    """Revolve from the bottom-left bounds with an explicit radial axis gap.
+
+    The gap is measured from the nearest section boundary to the chosen axis
+    (metres), not from its centre. Zero keeps the original axis placement.
+    Never silently enlarge the user's requested distance.
+    """
     axis = end - start
     if axis.length() < 1e-8:
         raise ValueError("Choose an axis edge with nonzero length.")
+    if not isinstance(sides, int) or sides < 3 or sides > 360:
+        raise ValueError("Choose between 3 and 360 revolve segments.")
+    if not math.isfinite(sweep) or not 1 <= abs(sweep) <= 360:
+        raise ValueError("Choose a sweep from -360 to -1 or 1 to 360 degrees.")
+    if not math.isfinite(axis_clearance) or axis_clearance < 0:
+        raise ValueError("Axis clearance must be a nonnegative distance.")
     axis.normalize()
     radial, _ = frame(axis)
     left, bottom, _, _ = ring_bounds(rings)
     rings = oriented_rings(rings, open_section)
-    if not open_section:
+    # Opposite rotations require opposite cap and side winding.
+    if not open_section and sweep > 0:
         rings = [ring[::-1] for ring in rings]
-    closed = math.isclose(sweep, 360)
+    closed = math.isclose(abs(sweep), 360)
     stations = []
     for i in range(sides + int(not closed)):
         rotation = QQuaternion.fromAxisAndAngle(axis, sweep * i / sides)
         side = rotation.rotatedVector(radial)
-        stations.append([[start + axis * (y - bottom) + side * (x - left) for x, y in ring]
-                         for ring in rings])
+        stations.append([[start + axis * (y - bottom) + side * (x - left + axis_clearance)
+                          for x, y in ring] for ring in rings])
     mesh = Mesh()
-    stitch_stations(mesh, stations, sides, closed, open_section)
+    try:
+        stitch_stations(mesh, stations, sides, closed, open_section)
+        if not open_section:
+            if not _revolve_manifold(mesh):
+                raise ValueError("The generated member is not a manifold solid.")
+            # For a full hollow revolution the void is a separate nested
+            # closed shell. Keep its deterministic inward winding: generic
+            # orient_outward would orient it as if it were a positive solid.
+            from core.solids import solid_report
+            if not solid_report(mesh)[0]:
+                raise ValueError("The generated member has no positive solid volume.")
+    except ValueError as error:
+        if axis_clearance == 0:
+            raise ValueError("The section touches the revolve axis or is below the mesh precision. "
+                             "Enter a positive Axis clearance (mm) and try again.") from error
+        raise ValueError("The requested axis clearance or angular step cannot form a closed solid. "
+                         "Increase Axis clearance (mm) or reduce Segments.") from error
     return Group(mesh, name)
