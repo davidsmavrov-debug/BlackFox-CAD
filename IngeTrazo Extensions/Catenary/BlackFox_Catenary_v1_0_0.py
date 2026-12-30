@@ -183,6 +183,8 @@ def show_about(parent):
         <p><b>Catenary</b> &mdash; click two endpoints and enter cable length.<br>
         <b>Catenary (X, Y, Z)</b> &mdash; specify precise endpoints and cable length.</p>
         <p>Creates native welded edges grouped as one selectable curve.</p>
+        <p><b>Video tutorial:</b> <a href="https://youtu.be/01K2fBzfgjg">Watch BlackFox Catenary for IngeTrazo (YouTube)</a>.<br>
+        English narration with subtitles in all 24 official EU languages.</p>
         <p><b>Project creator:</b> David Mavrov<br>
         <b>Development assistance:</b> ChatGPT (OpenAI)</p>
         <p><b>License:</b> MIT License.<br>
