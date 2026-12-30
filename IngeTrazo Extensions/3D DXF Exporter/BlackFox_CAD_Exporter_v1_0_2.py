@@ -1406,6 +1406,8 @@ def _show_about(parent):
         dimensions, text and numbered survey points from IngeTrazo to DXF and DWG.</p>
         <p>Imports DXF, DWG and mesh files. Use IngeTrazo's native Guide Point tool
         to place guide points for CAD export.</p>
+        <p><b>Video tutorial:</b> <a href="https://youtu.be/FDkeQ0sNbzM">Watch BlackFox 3D CAD Exporter for IngeTrazo (YouTube)</a>.<br>
+        English narration with subtitles in all 24 official EU languages.</p>
         <p><b>Project creator:</b> David Mavrov<br>
         <b>Development assistance:</b> ChatGPT (OpenAI)<br>
         <b>Additional ideas:</b> Gemini (Google), including suggesting AcadRust.</p>
