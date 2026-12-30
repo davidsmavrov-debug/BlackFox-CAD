@@ -1127,6 +1127,7 @@ def _show_about(parent):
         <p><b>Third-party software:</b><br>
         IngeTrazo &mdash; GPL-3.0-or-later<br>
         PySide6 / Qt for Python &mdash; LGPLv3, GPLv3 or commercial licensing</p>
+        <p><b>Tutorial:</b> <a href="https://youtu.be/ygBRoxaIRfo">BlackFox 3D Inspector for IngeTrazo - Tutorial</a></p>
         <p><b>Source code and license:</b> <a href="https://github.com/davidsmavrov-debug/BlackFox-CAD">BlackFox-CAD on GitHub</a><br>
         <b>Support us at:</b> <a href="https://ko-fi.com/davidmavrov">https://ko-fi.com/davidmavrov</a></p>
         <p><small>Independent community extension; not an official IngeTrazo
