@@ -3600,6 +3600,8 @@ def _about(parent):
         <p>Version {__version__}</p>
         <p>A free and open-source IngeTrazo extension for importing and
         exporting SKP models.</p>
+        <p><b>Video tutorial:</b> <a href="https://youtu.be/zOMw9PrgzJ4">Watch BlackFox SKP Exporter for IngeTrazo (YouTube)</a>.<br>
+        English narration with subtitles in all 24 official EU languages.</p>
         <p><b>Project creator:</b> David Mavrov<br>
         <b>Development assistance:</b> ChatGPT (OpenAI)<br>
         <b>SKP format library:</b> skpwright by hew3d and contributors.<br>
