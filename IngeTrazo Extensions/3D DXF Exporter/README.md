@@ -1,5 +1,8 @@
 # BlackFox CAD Exporter v1.0.2
 
+**Tutorial maintenance update v1.0.3:** [Download the updated extension](BlackFox_CAD_Exporter_v1_0_3.py) with the new narrated tutorial link. Functionality is unchanged. Install this version instead of the previous standalone copy/package; previous tagged releases remain available.
+
+
 ![BlackFox CAD Exporter](blackfox_cad_exporter.png)
 
 Free and open-source IngeTrazo extension for importing CAD and mesh files and exporting 3D geometry to DXF and DWG.

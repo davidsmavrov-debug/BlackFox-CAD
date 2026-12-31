@@ -1,5 +1,8 @@
 # BlackFox SKP Exporter v1.0.2
 
+**Tutorial maintenance update v1.0.3:** [Download the updated extension](BlackFox_SKP_EXPORTER_1.0.3.py) with the new narrated tutorial link. Functionality is unchanged. Install this version instead of the previous standalone copy/package; previous tagged releases remain available.
+
+
 ![BlackFox SKP Exporter](blackfox_skp_exporter.png)
 
 Free and open-source IngeTrazo extension for opening, importing, and exporting SKP models.
