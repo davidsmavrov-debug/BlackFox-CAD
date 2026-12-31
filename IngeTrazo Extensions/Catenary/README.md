@@ -1,5 +1,8 @@
 BlackFox Catenary
 
+**Tutorial maintenance update v1.0.1:** [Download the updated extension](BlackFox_Catenary_v1_0_1.py) with the new narrated tutorial link. Functionality is unchanged. Install this version instead of the previous standalone copy/package; previous tagged releases remain available.
+
+
 <img width="1200" height="750" alt="blackfox_catenary" src="https://github.com/user-attachments/assets/09b064f1-557d-4706-9ae6-e7885435a20a" />
 
 Version 1.0.0 | Free & Open Source | MIT License

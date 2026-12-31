@@ -1,4 +1,4 @@
-# BlackFox Profile Builder v1.0.1
+# BlackFox Profile Builder v1.0.2
 
 
 Free and open-source profile modeling for [IngeTrazo](https://ingetrazo.com/). Sweep sections along a path, assemble repeating components, organize native IGZ profile libraries, and take off quantities.

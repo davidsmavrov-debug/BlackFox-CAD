@@ -1,5 +1,8 @@
 <div align="center">
 
+**Tutorial maintenance update v1.2.1:** [Download the updated extension](BlackFox_3D_Inspector_v1_2_1.py) with the new narrated tutorial link. Functionality is unchanged. Install this version instead of the previous standalone copy/package; previous tagged releases remain available.
+
+
 ![BlackFox 3D Inspector logo](screenshots/blackfox_3d_inspector.png)
 
 # BlackFox 3D Inspector

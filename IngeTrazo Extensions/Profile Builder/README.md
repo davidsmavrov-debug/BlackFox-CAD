@@ -1,4 +1,7 @@
-# BlackFox Profile Builder v1.0.1
+# BlackFox Profile Builder v1.0.2
+
+**Tutorial maintenance update v1.0.2:** [Download the updated extension](BlackFox_Profile_Builder_1.0.2.zip) with the new narrated tutorial link. Functionality is unchanged. Install this version instead of the previous standalone copy/package; previous tagged releases remain available.
+
 
 ![BlackFox Profile Builder](BlackFox%20Profile%20Builder%20-%20GitHub%20logo.png)
 
